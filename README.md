@@ -94,6 +94,30 @@ sudo udevadm control --reload-rules && sudo udevadm trigger
 python -m openpodgo.app        # or: openpodgo   (launches the UI)
 ```
 
+## Rust desktop app (preview)
+
+A native Rust port lives in the Cargo workspace under [`crates/`](crates/):
+`openpodgo-core` (protocol, preset decoding/editing) and `openpodgo-app`
+(desktop UI built with egui). Its offline test-suite checks byte-for-byte
+parity with the Python implementation. Status and open items:
+[`docs/rust-port-status.md`](docs/rust-port-status.md).
+
+Requirements: a Rust toolchain (1.88+), `pkg-config` and the libusb headers
+(Debian/Ubuntu: `libusb-1.0-0-dev`, Arch: `libusb`). MIDI uses `amidi`
+(`alsa-utils`), like the Python app.
+
+```bash
+cargo run -p openpodgo-app --release            # run from the checkout
+cargo run -p openpodgo-app -- preset.pgp        # open a preset file
+cargo test --workspace                          # offline tests
+
+# install for the current user (binary in ~/.cargo/bin) + menu entry
+cargo install --path crates/openpodgo-app
+cp packaging/openpodgo.desktop ~/.local/share/applications/
+```
+
+The same udev rule as above is needed for USB access without sudo.
+
 ## Icons & artwork
 
 openpodgo ships **no** Line 6 / POD Go Edit artwork. Without it, the UI falls
@@ -112,7 +136,16 @@ cp -r "<SRC>" ./res
 ```
 
 The app picks it up automatically on the next launch — real icons replace the
-placeholders. `res/` is git-ignored and is **never** redistributed by this
+placeholders. The Rust app looks for `res/` in this order: the folder chosen in
+*File → Settings*, `$OPENPODGO_RES`, a `res/` next to the program (or in a parent
+directory), the current directory (or a parent), and finally
+`~/.local/share/openpodgo/res` — handy for an installed binary:
+
+```bash
+mkdir -p ~/.local/share/openpodgo && cp -r "<SRC>" ~/.local/share/openpodgo/res
+```
+
+`res/` is git-ignored and is **never** redistributed by this
 project; it stays on your machine.
 
 ## A note on the model catalog
