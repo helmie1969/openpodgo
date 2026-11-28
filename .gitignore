@@ -1,6 +1,3 @@
-# Rust (Cargo build output)
-/target/
-
 # Python
 __pycache__/
 *.py[cod]
@@ -22,9 +19,7 @@ env/
 htmlcov/
 
 # Proprietary POD Go Edit resources — user-supplied, never redistributed.
-# Copy your POD Go Edit installation's res/ folder here (see README). Both the
-# Python app and the Rust app (crates/openpodgo-app) load it at runtime; the
-# Rust app also finds it via $OPENPODGO_RES or ~/.local/share/openpodgo/res.
+# Copy your POD Go Edit installation's res/ folder here (see README).
 /res/
 /res-*/
 
